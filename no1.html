@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menghitung Gaji</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin-top: 40px;
+            background-color: #ffffff;
+        }
+        .box {
+            width: 350px;
+            padding: 20px;
+            border: 1px solid #aaa;
+            border-radius: 10px;
+            box-shadow:0 4px 15px rgba(o,o,o,o.1);
+        }
+        input {
+            width: 90%;
+            padding: 6px;
+            margin: 5px 0;
+        }
+        button {
+            padding: 10px 15px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <center>
+        <div class="box">
+            
+            <h2>Menghitung Gaji Karyawan</h2>
+
+            <label>Nama</label><br>
+            <input type="text" id="nama" placeholder="Masukan nama"><br><br>
+
+            <label>Gaji Pokok</label><br>
+            <input type="number" id="gajipokok" placeholder="Masukan gaji pokok"><br><br>
+            
+            <button onclick="hitunggaji()">Hitung</button>
+            
+            <h3>Hasil:</h3>
+            <p id="hasil"></p>
+        </center>     
+        </div>
+
+    <script>
+        function hitunggaji() {
+            let nama = document.getElementById("nama").value;
+            let gajiPokok = parseInt(document.getElementById("gajipokok").value);
+
+            if (isNaN(gajiPokok) || nama === "") {
+                document.getElementById("hasil").innerHTML = "Isi nama dan gaji pokok dengan benar!";
+                return;
+            }
+
+            let tunjangan = gajiPokok * 0.20;
+            let pajak = gajiPokok * 0.10;
+            let gajiBersih = gajiPokok + tunjangan - pajak;
+
+            document.getElementById("hasil").innerHTML =
+                "Nama: " + nama + "<br>" +
+                "Gaji Pokok: Rp " + gajiPokok + "<br>" +
+                "Tunjangan : Rp " + tunjangan + "<br>" +
+                "Pajak : Rp " + pajak + "<br><br>" +
+                "<b>Gaji Bersih: Rp " + gajiBersih + "</b>";
+        }
+    </script>
+</body>
+</html>
